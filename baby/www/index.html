@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#fdf8f3">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>萌宝成长记</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fdf8f3;
+            --bg-warm: #fff9f0;
+            --accent-coral: #ff8a80;
+            --accent-coral-light: #ffcdd2;
+            --accent-mint: #a8e6cf;
+            --accent-mint-dark: #56ab91;
+            --accent-lavender: #ce93d8;
+            --accent-sky: #90caf9;
+            --accent-peach: #ffccbc;
+            --accent-purple: #b39ddb;
+            --accent-yellow: #fff59d;
+            --text-primary: #4a4a4a;
+            --text-secondary: #8a8a8a;
+            --text-light: #b0b0b0;
+            --card-shadow: 0 8px 32px rgba(139, 90, 43, 0.08);
+            --card-shadow-hover: 0 12px 48px rgba(139, 90, 43, 0.15);
+            --border-radius: 20px;
+            --border-radius-sm: 12px;
+            --font-display: 'ZCOOL KuaiLe', cursive;
+            --font-body: 'Noto Sans SC', sans-serif;
+            --font-mono: 'DM Sans', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-cream);
+            color: var(--text-primary);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle 80% 30% at 10% 10%, rgba(255, 138, 128, 0.08) 0%, transparent 50%),
+                radial-gradient(circle 60% 40% at 90% 90%, rgba(168, 230, 207, 0.1) 0%, transparent 50%),
+                radial-gradient(circle 50% 30% at 50% 80%, rgba(255, 204, 188, 0.15) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .decoration { position: fixed; pointer-events: none; z-index: 0; opacity: 0.4; font-size: clamp(2rem, 8vw, 4rem); }
+        .decoration-1 { top: 5%; left: 3%; animation: float 6s ease-in-out infinite; }
+        .decoration-2 { top: 15%; right: 5%; animation: float 8s ease-in-out infinite reverse; }
+        .decoration-3 { bottom: 20%; left: 8%; animation: float 7s ease-in-out infinite; }
+        .decoration-4 { bottom: 10%; right: 10%; animation: float 5s ease-in-out infinite reverse; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .container { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 24px 16px; padding-bottom: 100px; }
+
+        header { text-align: center; padding: 24px 0 28px; animation: fadeSlideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeSlideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .header-row { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 7vw, 2.5rem);
+            background: linear-gradient(135deg, var(--accent-coral) 0%, var(--accent-peach) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 4px;
+        }
+
+        .settings-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+        .settings-btn:hover { background: var(--bg-warm); }
+
+        .subtitle { color: var(--text-secondary); font-size: 0.9rem; font-weight: 300; margin-top: 4px; }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-chip {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 12px 8px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .stat-chip:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); }
+        .stat-icon { font-size: 1.3rem; margin-bottom: 4px; }
+        .stat-value { font-family: var(--font-mono); font-size: 1.2rem; font-weight: 600; }
+        .stat-label { font-size: 0.65rem; color: var(--text-light); margin-top: 2px; }
+
+        @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 16px 8px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .action-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+        }
+        .action-card.feed::before { background: linear-gradient(90deg, var(--accent-coral), var(--accent-peach)); }
+        .action-card.poop::before { background: linear-gradient(90deg, var(--accent-mint), var(--accent-mint-dark)); }
+        .action-card.pee::before { background: linear-gradient(90deg, var(--accent-yellow), #ffd54f); }
+        .action-card.vitamin::before { background: linear-gradient(90deg, var(--accent-lavender), var(--accent-purple)); }
+        .action-card.sleep::before { background: linear-gradient(90deg, var(--accent-sky), var(--accent-purple)); }
+        .action-card.custom::before { background: linear-gradient(90deg, #90a4ae, #607d8b); }
+
+        .action-card:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); }
+        .action-icon { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+        .action-title { font-weight: 600; font-size: 0.8rem; }
+        .action-desc { font-size: 0.65rem; color: var(--text-light); margin-top: 2px; }
+
+        .records-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 16px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+        .section-title { font-size: 1.1rem; font-weight: 600; }
+        .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .filter-tab { padding: 6px 12px; border: none; background: var(--bg-warm); border-radius: 16px; font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; color: var(--text-secondary); }
+        .filter-tab.active { background: var(--accent-coral); color: white; }
+
+        .records-list { display: flex; flex-direction: column; gap: 10px; }
+        .empty-state { text-align: center; padding: 30px 15px; color: var(--text-light); }
+        .empty-icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .empty-text { line-height: 1.5; }
+
+        .record-card {
+            background: var(--bg-warm);
+            border-radius: var(--border-radius-sm);
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .record-card.swiped { transform: translateX(-100px); }
+        .record-actions { position: absolute; right: -100px; top: 0; bottom: 0; width: 100px; display: flex; transition: right 0.3s ease; }
+        .record-card.swiped .record-actions { right: 0; }
+        .action-btn { flex: 1; border: none; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: opacity 0.2s; }
+        .action-btn:hover { opacity: 0.8; }
+        .action-btn.delete { background: #ff5252; color: white; }
+        .action-btn.edit { background: #4caf50; color: white; }
+
+        .record-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .record-content { flex: 1; min-width: 0; }
+        .record-title { font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .record-tag { font-size: 0.65rem; padding: 2px 6px; background: white; border-radius: 8px; color: var(--text-secondary); font-weight: 400; }
+        .record-detail { font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px; }
+        .record-notes { font-size: 0.75rem; color: var(--accent-lavender); margin-top: 2px; font-style: italic; }
+        
+        .record-photo { width: 45px; height: 45px; border-radius: 8px; object-fit: cover; cursor: pointer; flex-shrink: 0; }
+        .record-time { font-size: 0.7rem; color: var(--text-light); flex-shrink: 0; }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5); z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 20px;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal { background: white; border-radius: var(--border-radius); width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; transform: translateY(20px); transition: transform 0.3s ease; }
+        .modal-overlay.active .modal { transform: translateY(0); }
+
+        .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--bg-warm); }
+        .modal-title { font-size: 1.1rem; font-weight: 600; }
+        .modal-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-secondary); width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: background 0.2s; }
+        .modal-close:hover { background: var(--bg-warm); }
+
+        #recordForm { padding: 20px; }
+        .form-group { margin-bottom: 16px; }
+        .form-label { display: block; font-weight: 500; margin-bottom: 6px; font-size: 0.85rem; }
+        .form-input, .form-select { width: 100%; padding: 10px 14px; border: 2px solid var(--bg-warm); border-radius: var(--border-radius-sm); font-size: 0.95rem; font-family: var(--font-body); transition: border-color 0.2s; background: white; }
+        .form-input:focus, .form-select:focus { outline: none; border-color: var(--accent-coral); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        
+        .photo-upload { border: 2px dashed var(--bg-warm); border-radius: var(--border-radius-sm); padding: 16px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; min-height: 80px; display: flex; align-items: center; justify-content: center; }
+        .photo-upload:hover { border-color: var(--accent-coral); }
+        .photo-upload.has-photo { padding: 0; border-style: solid; }
+        .upload-placeholder { color: var(--text-light); }
+        .upload-icon { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+        .photo-preview { width: 100%; max-height: 180px; object-fit: contain; }
+
+        .submit-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--accent-coral) 0%, var(--accent-peach) 100%); color: white; border: none; border-radius: var(--border-radius-sm); font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; margin-top: 6px; }
+        .submit-btn:active { transform: scale(0.98); }
+
+        .photo-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .photo-modal.active { opacity: 1; visibility: visible; }
+        .photo-modal img { max-width: 95%; max-height: 95%; object-fit: contain; border-radius: 8px; }
+        .photo-modal-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.2); border: none; color: white; font-size: 2rem; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+
+        .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--accent-mint-dark); color: white; padding: 10px 20px; border-radius: 20px; font-weight: 500; box-shadow: 0 8px 24px rgba(86, 171, 145, 0.3); z-index: 2000; opacity: 0; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); font-size: 0.85rem; }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        .sleep-fields, .pee-fields { display: none; }
+        .sleep-fields.active, .pee-fields.active { display: block; }
+
+        .settings-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-cream); z-index: 1500; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .settings-overlay.active { opacity: 1; visibility: visible; }
+        .settings-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .settings-title { font-size: 1.2rem; font-weight: 600; }
+        .settings-content { padding: 20px; max-height: calc(100vh - 70px); overflow-y: auto; }
+        .settings-section { background: white; border-radius: var(--border-radius); padding: 16px; margin-bottom: 16px; box-shadow: var(--card-shadow); }
+        .settings-section-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 12px; color: var(--text-primary); }
+        
+        .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--bg-warm); }
+        .toggle-row:last-child { border-bottom: none; }
+        .toggle-label { font-size: 0.9rem; }
+        .toggle-switch { position: relative; width: 48px; height: 26px; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: 0.3s; border-radius: 26px; }
+        .toggle-slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: 0.3s; border-radius: 50%; }
+        .toggle-switch input:checked + .toggle-slider { background-color: var(--accent-mint-dark); }
+        .toggle-switch input:checked + .toggle-slider:before { transform: translateX(22px); }
+
+        .custom-field-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: var(--bg-warm); border-radius: 8px; margin-bottom: 8px; }
+        .custom-field-name { font-size: 0.9rem; }
+        .custom-field-delete { background: none; border: none; color: #ff5252; cursor: pointer; font-size: 1.2rem; padding: 4px; }
+        
+        .add-field-btn { width: 100%; padding: 12px; background: var(--accent-mint-dark); color: white; border: none; border-radius: var(--border-radius-sm); font-size: 0.9rem; cursor: pointer; margin-top: 10px; }
+        
+        .data-btn { width: 100%; padding: 12px; background: var(--accent-coral); color: white; border: none; border-radius: var(--border-radius-sm); font-size: 0.9rem; cursor: pointer; margin-bottom: 10px; }
+        .data-btn.danger { background: #ff5252; }
+
+        .app-info { text-align: center; padding: 20px; color: var(--text-light); font-size: 0.8rem; }
+
+        @media (max-width: 480px) {
+            .stats-bar, .action-cards { grid-template-columns: repeat(3, 1fr); }
+            .record-card { flex-wrap: wrap; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="decoration decoration-1">🍼</div>
+    <div class="decoration decoration-2">👶</div>
+    <div class="decoration decoration-3">💊</div>
+    <div class="decoration decoration-4">🧸</div>
+
+    <div class="container">
+        <header>
+            <div class="header-row">
+                <h1 class="logo">萌宝成长记</h1>
+                <button class="settings-btn" onclick="openSettings()">⚙️</button>
+            </div>
+            <p class="subtitle">记录宝宝每一天的成长足迹</p>
+        </header>
+
+        <div class="stats-bar" id="statsBar"></div>
+        <div class="action-cards" id="actionCards"></div>
+
+        <div class="records-section">
+            <div class="section-header">
+                <h2 class="section-title">成长记录</h2>
+                <div class="filter-tabs" id="filterTabs"></div>
+            </div>
+            <div class="records-list" id="recordsList">
+                <div class="empty-state">
+                    <div class="empty-icon">👶</div>
+                    <div class="empty-text">还没有记录哦～<br>点击上方卡片开始记录吧！</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">记录喂奶</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <form id="recordForm">
+                <input type="hidden" id="recordType" value="feed">
+                <input type="hidden" id="editId" value="">
+                
+                <div class="form-group">
+                    <label class="form-label">记录时间</label>
+                    <input type="datetime-local" class="form-input" id="recordTime" required>
+                </div>
+
+                <div id="feedFields">
+                    <div class="form-group">
+                        <label class="form-label">喂养类型</label>
+                        <select class="form-select" id="feedType">
+                            <option value="母乳">🍼 母乳</option>
+                            <option value="配方奶">🧴 配方奶</option>
+                            <option value="辅食">🥣 辅食</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">奶量 (ml)</label>
+                        <input type="number" class="form-input" id="feedAmount" placeholder="请输入奶量" min="0">
+                    </div>
+                </div>
+
+                <div id="poopFields" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">颜色</label>
+                            <select class="form-select" id="poopColor">
+                                <option value="黄色">🟡 黄色</option>
+                                <option value="绿色">🟢 绿色</option>
+                                <option value="棕色">🟤 棕色</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">性状</label>
+                            <select class="form-select" id="poopConsistency">
+                                <option value="正常">✅ 正常</option>
+                                <option value="稀便">💧 稀便</option>
+                                <option value="便秘">🔒 便秘</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="peeFields" class="pee-fields">
+                    <div class="form-group">
+                        <label class="form-label">排尿量</label>
+                        <select class="form-select" id="peeAmount">
+                            <option value="少量">💧 少量</option>
+                            <option value="中等">💦 中等</option>
+                            <option value="大量">🌊 大量</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">尿液颜色</label>
+                        <select class="form-select" id="peeColor">
+                            <option value="淡黄色">🟡 淡黄色</option>
+                            <option value="深黄色">🟠 深黄色</option>
+                            <option value="清亮">⚪ 清亮</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="vitaminFields" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">维生素类型</label>
+                        <select class="form-select" id="vitaminType">
+                            <option value="维生素D">☀️ 维生素D</option>
+                            <option value="AD">🌙 AD</option>
+                            <option value="钙">🦴 钙剂</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">用量</label>
+                        <input type="text" class="form-input" id="vitaminDosage" placeholder="如: 1滴" value="1滴">
+                    </div>
+                </div>
+
+                <div id="sleepFields" class="sleep-fields">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">入睡时间</label>
+                            <input type="datetime-local" class="form-input" id="sleepStart">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">醒来时间</label>
+                            <input type="datetime-local" class="form-input" id="sleepEnd">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">睡眠状态</label>
+                        <select class="form-select" id="sleepStatus">
+                            <option value="哄睡中">😴 哄睡中</option>
+                            <option value="已入睡">💤 已入睡</option>
+                            <option value="醒来">👋 醒来</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="customFieldsContainer"></div>
+
+                <div class="form-group">
+                    <label class="form-label">备注</label>
+                    <input type="text" class="form-input" id="recordNotes" placeholder="可选添加备注...">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">上传照片</label>
+                    <div class="photo-upload" id="photoUpload" onclick="document.getElementById('photoInput').click()">
+                        <div class="upload-placeholder">
+                            <span class="upload-icon">📷</span>
+                            <div>点击上传照片</div>
+                        </div>
+                        <img class="photo-preview" id="photoPreview" src="" alt="预览">
+                    </div>
+                    <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                </div>
+
+                <button type="submit" class="submit-btn">✨ 保存记录</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="photo-modal" id="photoModal" onclick="closePhotoModal()">
+        <button class="photo-modal-close" onclick="closePhotoModal()">×</button>
+        <img id="photoModalImg" src="" alt="照片">
+    </div>
+
+    <div class="settings-overlay" id="settingsOverlay">
+        <div class="settings-header">
+            <h2 class="settings-title">⚙️ 设置</h2>
+            <button class="modal-close" onclick="closeSettings()">×</button>
+        </div>
+        <div class="settings-content">
+            <div class="settings-section">
+                <div class="settings-section-title">📊 显示/隐藏记录类型</div>
+                <div id="typeToggles"></div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-section-title">➕ 自定义记录字段</div>
+                <div id="customFieldsList"></div>
+                <button class="add-field-btn" onclick="addCustomField()">+ 添加自定义字段</button>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-section-title">💾 数据管理</div>
+                <button class="data-btn" onclick="exportData()">📤 导出数据</button>
+                <button class="data-btn" onclick="importFromFile()">📥 从文件导入</button>
+                <button class="data-btn danger" onclick="clearAllData()">🗑️ 清空所有数据</button>
+            </div>
+
+            <div class="app-info">
+                <p>萌宝成长记 v1.0.0</p>
+                <p>帮助新手父母科学育儿</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">记录已保存 ✨</div>
+
+    <script>
+        const DEFAULT_TYPES = {
+            feed: { name: '喂奶', icon: '🍼', desc: '母乳/配方奶/辅食' },
+            poop: { name: '排便', icon: '💩', desc: '颜色/性状' },
+            pee: { name: '排尿', icon: '💧', desc: '尿量/颜色' },
+            vitamin: { name: '维D', icon: '💊', desc: '每日营养' },
+            sleep: { name: '睡眠', icon: '🌙', desc: '入睡/醒来' }
+        };
+
+        const STORAGE_KEY = 'baby_records';
+        const SETTINGS_KEY = 'baby_settings';
+        
+        let currentFilter = 'all';
+        let uploadedPhoto = null;
+        let records = [];
+        let startX = 0;
+        let currentSwipedId = null;
+        
+        let settings = {
+            enabledTypes: ['feed', 'poop', 'pee', 'vitamin', 'sleep'],
+            customFields: []
+        };
+
+        function init() {
+            loadSettings();
+            loadRecords();
+            renderUI();
+            setDefaultTime();
+            
+            document.getElementById('photoInput').addEventListener('change', handlePhotoUpload);
+            document.getElementById('recordForm').addEventListener('submit', handleSubmit);
+            
+            document.addEventListener('click', (e) => {
+                if (currentSwipedId && !e.target.closest('.record-card')) {
+                    closeAllSwiped();
+                }
+            });
+        }
+
+        function loadSettings() {
+            try {
+                const data = localStorage.getItem(SETTINGS_KEY);
+                if (data) {
+                    settings = JSON.parse(data);
+                }
+            } catch (e) {}
+        }
+
+        function saveSettings() {
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+            renderUI();
+        }
+
+        function renderUI() {
+            renderStatsBar();
+            renderActionCards();
+            renderFilterTabs();
+            renderSettings();
+            renderRecords();
+            loadStats();
+        }
+
+        function renderStatsBar() {
+            const bar = document.getElementById('statsBar');
+            const types = settings.enabledTypes.filter(t => t !== 'custom');
+            
+            bar.innerHTML = types.map((type, i) => `
+                <div class="stat-chip ${type}" style="animation-delay: ${0.1 + i * 0.05}s">
+                    <div class="stat-icon">${DEFAULT_TYPES[type]?.icon || '📝'}</div>
+                    <div class="stat-value" id="${type}Count">0</div>
+                    <div class="stat-label">${DEFAULT_TYPES[type]?.name || type}</div>
+                </div>
+            `).join('');
+            
+            if (settings.customFields.length > 0) {
+                bar.innerHTML += `
+                    <div class="stat-chip custom" style="animation-delay: ${0.1 + types.length * 0.05}s">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-value" id="customCount">${records.filter(r => r.type === 'custom').length}</div>
+                        <div class="stat-label">自定义</div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderActionCards() {
+            const cards = document.getElementById('actionCards');
+            const types = settings.enabledTypes.filter(t => t !== 'custom');
+            
+            cards.innerHTML = types.map((type, i) => `
+                <div class="action-card ${type}" onclick="openModal('${type}')" style="animation-delay: ${0.2 + i * 0.05}s">
+                    <span class="action-icon">${DEFAULT_TYPES[type]?.icon || '📝'}</span>
+                    <div class="action-title">记录${DEFAULT_TYPES[type]?.name || type}</div>
+                    <div class="action-desc">${DEFAULT_TYPES[type]?.desc || ''}</div>
+                </div>
+            `).join('');
+            
+            if (settings.customFields.length > 0) {
+                cards.innerHTML += `
+                    <div class="action-card custom" onclick="openModal('custom')" style="animation-delay: ${0.2 + types.length * 0.05}s">
+                        <span class="action-icon">📝</span>
+                        <div class="action-title">自定义记录</div>
+                        <div class="action-desc">自定义字段</div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderFilterTabs() {
+            const tabs = document.getElementById('filterTabs');
+            const types = settings.enabledTypes.filter(t => t !== 'custom');
+            
+            let html = `<button class="filter-tab active" data-filter="all">全部</button>`;
+            types.forEach(type => {
+                html += `<button class="filter-tab" data-filter="${type}">${DEFAULT_TYPES[type]?.name || type}</button>`;
+            });
+            
+            if (settings.customFields.length > 0) {
+                html += `<button class="filter-tab" data-filter="custom">自定义</button>`;
+            }
+            
+            tabs.innerHTML = html;
+            
+            tabs.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentFilter = tab.dataset.filter;
+                    renderRecords();
+                });
+            });
+        }
+
+        function renderSettings() {
+            const toggles = document.getElementById('typeToggles');
+            const types = Object.keys(DEFAULT_TYPES);
+            
+            toggles.innerHTML = types.map(type => `
+                <div class="toggle-row">
+                    <span class="toggle-label">${DEFAULT_TYPES[type].icon} ${DEFAULT_TYPES[type].name}</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" ${settings.enabledTypes.includes(type) ? 'checked' : ''} onchange="toggleType('${type}')">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            `).join('');
+            
+            const customList = document.getElementById('customFieldsList');
+            customList.innerHTML = settings.customFields.map((field, i) => `
+                <div class="custom-field-item">
+                    <span class="custom-field-name">${field.icon || '📝'} ${field.name}</span>
+                    <button class="custom-field-delete" onclick="deleteCustomField(${i})">×</button>
+                </div>
+            `).join('') || '<p style="color: var(--text-light); font-size: 0.85rem;">暂无自定义字段</p>';
+        }
+
+        function toggleType(type) {
+            if (settings.enabledTypes.includes(type)) {
+                settings.enabledTypes = settings.enabledTypes.filter(t => t !== type);
+            } else {
+                settings.enabledTypes.push(type);
+            }
+            saveSettings();
+        }
+
+        function addCustomField() {
+            const name = prompt('请输入自定义字段名称（如：体温、身高）:');
+            if (!name) return;
+            
+            const icons = ['📝', '🌡️', '📏', '💪', '🩺', '💊', '🧴', '🧸'];
+            const icon = prompt(`请选择图标 (输入数字):\n${icons.map((i, idx) => `${idx+1}. ${i}`).join('\n')}`, '1');
+            
+            settings.customFields.push({
+                name: name,
+                icon: icons[parseInt(icon) - 1] || '📝'
+            });
+            saveSettings();
+            showToast('自定义字段已添加 ✨');
+        }
+
+        function deleteCustomField(index) {
+            if (!confirm('确定要删除这个自定义字段吗？')) return;
+            settings.customFields.splice(index, 1);
+            saveSettings();
+            showToast('自定义字段已删除');
+        }
+
+        async function exportData() {
+            try {
+                const { Filesystem, Directory } = await import('@capacitor/filesystem');
+                
+                const data = { records, settings };
+                const fileName = `baby_records_${new Date().toISOString().slice(0, 10)}.json`;
+                const content = JSON.stringify(data, null, 2);
+                
+                await Filesystem.writeFile({
+                    path: fileName,
+                    data: content,
+                    directory: Directory.Downloads,
+                    encoding: 'utf8'
+                });
+                
+                showToast('已保存到 Download 文件夹 ✨');
+            } catch (e) {
+                console.error('Export error:', e);
+                const data = { records, settings };
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `baby_records_${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('数据导出成功 ✨');
+            }
+        }
+
+        async function importFromFile() {
+            try {
+                const { Filesystem, Directory } = await import('@capacitor/filesystem');
+                
+                const showFileSelector = async () => {
+                    try {
+                        const result = await Filesystem.readdir({
+                            path: '',
+                            directory: Directory.Downloads
+                        });
+                        
+                        const jsonFiles = result.files.filter(f => f.name.startsWith('baby_records_') && f.name.endsWith('.json'));
+                        
+                        if (jsonFiles.length === 0) {
+                            alert('未找到备份文件，请先导出数据');
+                            return;
+                        }
+                        
+                        const fileNames = jsonFiles.map(f => f.name).join('\n');
+                        const selected = prompt(`找到以下备份文件，请输入文件名导入：\n\n${fileNames}\n\n请输入完整文件名（含.json）：`);
+                        
+                        if (!selected) return;
+                        
+                        const fileResult = await Filesystem.readFile({
+                            path: selected,
+                            directory: Directory.Downloads,
+                            encoding: 'utf8'
+                        });
+                        
+                        const data = JSON.parse(fileResult.data);
+                        if (data.records) records = data.records;
+                        if (data.settings) {
+                            settings = data.settings;
+                            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+                        }
+                        saveRecords();
+                        renderUI();
+                        showToast('数据导入成功 ✨');
+                    } catch (err) {
+                        console.error('Read error:', err);
+                        alert('读取文件失败，请检查文件名是否正确');
+                    }
+                };
+                
+                showFileSelector();
+            } catch (e) {
+                console.error('Import error:', e);
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json';
+                input.onchange = async (event) => {
+                    const file = event.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        try {
+                            const data = JSON.parse(e.target.result);
+                            if (data.records) records = data.records;
+                            if (data.settings) {
+                                settings = data.settings;
+                                localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+                            }
+                            saveRecords();
+                            renderUI();
+                            showToast('数据导入成功 ✨');
+                        } catch (err) {
+                            alert('导入失败，请检查文件格式');
+                        }
+                    };
+                    reader.readAsText(file);
+                };
+                input.click();
+            }
+        }
+
+        function clearAllData() {
+            if (!confirm('确定要清空所有数据吗？此操作不可恢复！')) return;
+            if (!confirm('再次确认：所有记录将被永久删除！')) return;
+            
+            records = [];
+            saveRecords();
+            renderRecords();
+            loadStats();
+            showToast('数据已清空');
+        }
+
+        function setDefaultTime() {
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            document.getElementById('recordTime').value = now.toISOString().slice(0, 16);
+            
+            const sleepStart = new Date();
+            sleepStart.setHours(sleepStart.getHours() - 2);
+            sleepStart.setMinutes(sleepStart.getMinutes() - sleepStart.getTimezoneOffset());
+            document.getElementById('sleepStart').value = sleepStart.toISOString().slice(0, 16);
+            
+            const sleepEnd = new Date();
+            sleepEnd.setMinutes(sleepEnd.getMinutes() - sleepEnd.getTimezoneOffset());
+            document.getElementById('sleepEnd').value = sleepEnd.toISOString().slice(0, 16);
+        }
+
+        function loadRecords() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                records = data ? JSON.parse(data) : [];
+            } catch (e) { records = []; }
+        }
+
+        function saveRecords() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        }
+
+        function loadStats() {
+            settings.enabledTypes.forEach(type => {
+                if (type === 'sleep') {
+                    const sleepRecords = records.filter(r => r.type === 'sleep' && r.duration);
+                    const totalSleep = sleepRecords.reduce((sum, r) => sum + (r.duration || 0), 0);
+                    const hours = Math.floor(totalSleep / 60);
+                    const mins = totalSleep % 60;
+                    const el = document.getElementById('sleepCount');
+                    if (el) el.textContent = hours > 0 ? `${hours}h${mins}m` : `${mins}m`;
+                } else {
+                    const el = document.getElementById(`${type}Count`);
+                    if (el) el.textContent = records.filter(r => r.type === type).length;
+                }
+            });
+            
+            const customEl = document.getElementById('customCount');
+            if (customEl) customEl.textContent = records.filter(r => r.type === 'custom').length;
+        }
+
+        function openModal(type, editRecord = null) {
+            const overlay = document.getElementById('modalOverlay');
+            const title = document.getElementById('modalTitle');
+            
+            document.getElementById('recordType').value = type;
+            document.getElementById('feedFields').style.display = type === 'feed' ? 'block' : 'none';
+            document.getElementById('poopFields').style.display = type === 'poop' ? 'block' : 'none';
+            document.getElementById('peeFields').classList.toggle('active', type === 'pee');
+            document.getElementById('vitaminFields').style.display = type === 'vitamin' ? 'block' : 'none';
+            document.getElementById('sleepFields').classList.toggle('active', type === 'sleep');
+            
+            renderCustomFieldsForm(type);
+            
+            const titles = {
+                feed: '🍼 记录喂奶',
+                poop: '💩 记录排便',
+                pee: '💧 记录排尿',
+                vitamin: '💊 补充维D',
+                sleep: '🌙 记录睡眠',
+                custom: '📝 自定义记录'
+            };
+            title.textContent = titles[type] || '📝 记录';
+            
+            if (editRecord) {
+                document.getElementById('editId').value = editRecord.id;
+                document.getElementById('recordTime').value = editRecord.time;
+                document.getElementById('recordNotes').value = editRecord.notes || '';
+                
+                if (editRecord.type === 'feed') {
+                    document.getElementById('feedType').value = editRecord.feedType;
+                    document.getElementById('feedAmount').value = editRecord.amount || '';
+                } else if (editRecord.type === 'poop') {
+                    document.getElementById('poopColor').value = editRecord.color;
+                    document.getElementById('poopConsistency').value = editRecord.consistency;
+                } else if (editRecord.type === 'pee') {
+                    document.getElementById('peeAmount').value = editRecord.peeAmount;
+                    document.getElementById('peeColor').value = editRecord.peeColor;
+                } else if (editRecord.type === 'vitamin') {
+                    document.getElementById('vitaminType').value = editRecord.vitaminType;
+                    document.getElementById('vitaminDosage').value = editRecord.dosage;
+                } else if (editRecord.type === 'sleep') {
+                    document.getElementById('sleepStart').value = editRecord.sleepStart;
+                    document.getElementById('sleepEnd').value = editRecord.sleepEnd;
+                    document.getElementById('sleepStatus').value = editRecord.sleepStatus;
+                } else if (editRecord.type === 'custom' && editRecord.customData) {
+                    settings.customFields.forEach((field, i) => {
+                        const input = document.getElementById(`custom_${i}`);
+                        if (input && editRecord.customData[field.name]) {
+                            input.value = editRecord.customData[field.name];
+                        }
+                    });
+                }
+                
+                if (editRecord.photo) {
+                    uploadedPhoto = editRecord.photo;
+                    document.getElementById('photoPreview').src = editRecord.photo;
+                    document.getElementById('photoUpload').classList.add('has-photo');
+                }
+            } else {
+                document.getElementById('editId').value = '';
+                setDefaultTime();
+            }
+            
+            overlay.classList.add('active');
+        }
+
+        function renderCustomFieldsForm(type) {
+            const container = document.getElementById('customFieldsContainer');
+            if (type !== 'custom' || settings.customFields.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            container.innerHTML = settings.customFields.map((field, i) => `
+                <div class="form-group">
+                    <label class="form-label">${field.icon || '📝'} ${field.name}</label>
+                    <input type="text" class="form-input" id="custom_${i}" placeholder="请输入${field.name}">
+                </div>
+            `).join('');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.getElementById('recordForm').reset();
+            document.getElementById('photoUpload').classList.remove('has-photo');
+            document.getElementById('editId').value = '';
+            document.getElementById('customFieldsContainer').innerHTML = '';
+            uploadedPhoto = null;
+        }
+
+        function openSettings() {
+            document.getElementById('settingsOverlay').classList.add('active');
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsOverlay').classList.remove('active');
+        }
+
+        function handlePhotoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                document.getElementById('photoPreview').src = event.target.result;
+                document.getElementById('photoUpload').classList.add('has-photo');
+                uploadedPhoto = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById('editId').value;
+            const type = document.getElementById('recordType').value;
+            const time = document.getElementById('recordTime').value;
+            const notes = document.getElementById('recordNotes').value;
+            
+            const record = { id: editId || Date.now().toString(), type, time, notes, photo: uploadedPhoto };
+            
+            if (type === 'feed') {
+                record.feedType = document.getElementById('feedType').value;
+                record.amount = parseInt(document.getElementById('feedAmount').value) || 0;
+            } else if (type === 'poop') {
+                record.color = document.getElementById('poopColor').value;
+                record.consistency = document.getElementById('poopConsistency').value;
+            } else if (type === 'pee') {
+                record.peeAmount = document.getElementById('peeAmount').value;
+                record.peeColor = document.getElementById('peeColor').value;
+            } else if (type === 'vitamin') {
+                record.vitaminType = document.getElementById('vitaminType').value;
+                record.dosage = document.getElementById('vitaminDosage').value;
+            } else if (type === 'sleep') {
+                record.sleepStart = document.getElementById('sleepStart').value;
+                record.sleepEnd = document.getElementById('sleepEnd').value;
+                record.sleepStatus = document.getElementById('sleepStatus').value;
+                const start = new Date(record.sleepStart);
+                const end = new Date(record.sleepEnd);
+                const duration = Math.round((end - start) / 60000);
+                record.duration = duration > 0 ? duration : 0;
+            } else if (type === 'custom') {
+                record.customData = {};
+                settings.customFields.forEach((field, i) => {
+                    const input = document.getElementById(`custom_${i}`);
+                    if (input) record.customData[field.name] = input.value;
+                });
+            }
+            
+            if (editId) {
+                const index = records.findIndex(r => r.id === editId);
+                if (index !== -1) records[index] = record;
+            } else {
+                records.push(record);
+            }
+            
+            saveRecords();
+            closeModal();
+            showToast(editId ? '记录已更新 ✨' : '记录已保存 ✨');
+            renderRecords();
+            loadStats();
+        }
+
+        function handleSwipe(e, recordId) {
+            const card = e.currentTarget;
+            const diff = (e.touches ? e.touches[0].clientX : e.clientX) - startX;
+            if (diff < -50) {
+                if (currentSwipedId && currentSwipedId !== recordId) closeAllSwiped();
+                card.classList.add('swiped');
+                currentSwipedId = recordId;
+            } else if (diff > 50) {
+                card.classList.remove('swiped');
+                currentSwipedId = null;
+            }
+        }
+
+        function closeAllSwiped() {
+            document.querySelectorAll('.record-card.swiped').forEach(card => card.classList.remove('swiped'));
+            currentSwipedId = null;
+        }
+
+        function renderRecords() {
+            const list = document.getElementById('recordsList');
+            const allTypes = [...settings.enabledTypes, ...(settings.customFields.length > 0 ? ['custom'] : [])];
+            
+            let filtered = currentFilter === 'all' ? records : records.filter(r => r.type === currentFilter);
+            const sorted = filtered.sort((a, b) => new Date(b.time) - new Date(a.time));
+            
+            if (sorted.length === 0) {
+                list.innerHTML = `<div class="empty-state"><div class="empty-icon">👶</div><div class="empty-text">还没有记录哦～<br>点击上方卡片开始记录吧！</div></div>`;
+                return;
+            }
+            
+            list.innerHTML = sorted.map((record, index) => {
+                const time = new Date(record.time);
+                const timeStr = time.toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+                
+                let title = '', detail = '';
+                const typeInfo = DEFAULT_TYPES[record.type] || { icon: '📝', name: record.type };
+                
+                if (record.type === 'feed') {
+                    title = record.feedType;
+                    detail = record.amount > 0 ? `${record.amount}ml` : '';
+                } else if (record.type === 'poop') {
+                    title = '排便记录';
+                    detail = `${record.color} · ${record.consistency}`;
+                } else if (record.type === 'pee') {
+                    title = '排尿记录';
+                    detail = `${record.peeAmount} · ${record.peeColor}`;
+                } else if (record.type === 'vitamin') {
+                    title = record.vitaminType;
+                    detail = record.dosage;
+                } else if (record.type === 'sleep') {
+                    title = record.sleepStatus;
+                    const hours = Math.floor((record.duration || 0) / 60);
+                    const mins = (record.duration || 0) % 60;
+                    detail = hours > 0 ? `睡眠时长: ${hours}小时${mins}分钟` : `睡眠时长: ${mins}分钟`;
+                } else if (record.type === 'custom' && record.customData) {
+                    title = '自定义记录';
+                    detail = Object.values(record.customData).filter(v => v).join(' / ');
+                }
+                
+                const icons = { ...DEFAULT_TYPES, custom: '📝' };
+                
+                const photoHtml = record.photo ? `<img class="record-photo" src="${record.photo}" onclick="viewPhoto('${record.photo}')" alt="照片">` : '';
+                const notesHtml = record.notes ? `<div class="record-notes">📝 ${record.notes}</div>` : '';
+                
+                return `
+                    <div class="record-card ${record.type}" style="animation-delay: ${index * 0.05}s" 
+                         onmousedown="startX = event.touches ? event.touches[0].clientX : event.clientX"
+                         ontouchstart="startX = event.touches[0].clientX"
+                         onmousemove="handleSwipe(event, '${record.id}')"
+                         ontouchmove="handleSwipe(event, '${record.id}')">
+                        <div class="record-icon">${icons[record.type]?.icon || '📝'}</div>
+                        <div class="record-content">
+                            <div class="record-title">${title}<span class="record-tag">${typeInfo.name || record.type}</span></div>
+                            <div class="record-detail">${detail}</div>
+                            ${notesHtml}
+                        </div>
+                        ${photoHtml}
+                        <div class="record-time">${timeStr}</div>
+                        <div class="record-actions">
+                            <button class="action-btn edit" onclick="event.stopPropagation(); editRecord('${record.id}')">✏️</button>
+                            <button class="action-btn delete" onclick="event.stopPropagation(); deleteRecord('${record.id}')">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function editRecord(id) {
+            const record = records.find(r => r.id === id);
+            if (record) openModal(record.type, record);
+        }
+
+        function deleteRecord(id) {
+            if (!confirm('确定要删除这条记录吗？')) return;
+            records = records.filter(r => r.id !== id);
+            saveRecords();
+            closeAllSwiped();
+            renderRecords();
+            loadStats();
+        }
+
+        function viewPhoto(src) {
+            document.getElementById('photoModalImg').src = src;
+            document.getElementById('photoModal').classList.add('active');
+        }
+
+        function closePhotoModal() {
+            document.getElementById('photoModal').classList.remove('active');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

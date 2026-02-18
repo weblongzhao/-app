@@ -1,0 +1,15 @@
+node_modules/
+android/app/build/
+android/app/release/*.apk
+android/app/release/baselineProfiles/
+android/.gradle/
+android/.idea/
+android/local.properties
+android/capacitor-cordova-android-plugins/
+.DS_Store
+*.log
+*.pyc
+__pycache__/
+.idea/
+*.iml
+*.keystore

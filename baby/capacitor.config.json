@@ -1,0 +1,11 @@
+{
+  "appId": "com.babycare.records",
+  "appName": "萌宝成长记",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "Preferences": {}
+  }
+}
